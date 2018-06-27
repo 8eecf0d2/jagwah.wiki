@@ -1,3 +1,5 @@
+Providers are used to manage state within your hyperbolé Application.
+
 ## Usage
 
 You can add Providers to hyperbolé with the `provider()` method.
