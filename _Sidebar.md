@@ -1,6 +1,4 @@
-# hyperbolé
-
-* [Home](https://github.com/8eecf0d2/hyperbole/wiki/Home)
+# [wiki](https://github.com/8eec0fd2/hyperbole/wiki/)
 
 * [Providers](https://github.com/8eecf0d2/hyperbole/wiki/Providers)
   * [Usage](https://github.com/8eecf0d2/hyperbole/wiki/Providers#usage)
