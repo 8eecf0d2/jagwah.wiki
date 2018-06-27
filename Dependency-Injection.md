@@ -55,6 +55,10 @@ export class AccountProvider {
 hyperbole.provider(AccountProvider);
 ```
 
+#### `@Inject` Decorator Note
+
+Dependency order is redundant when using the `@Inject` decorator as the order of dependencies can be inferred.
+
 ## Providers
 
 Only a single instance of each Provider will be created, this allows you to inject a `Notification` Provider into an `Account` Provider to spawn notifications and then inject the same `Notification` Provider instance into a `Notification` Template that can show all those notifications.
