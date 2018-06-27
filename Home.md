@@ -11,10 +11,14 @@ yarn add hyperbole
 Import and start using
 
 ```ts
-import { hyperbole } from 'hyperbole';
+import { Hyperbole } from 'hyperbole';
 ​
+const hyperbole = new Hyperbole();
+
 hyperbole.provider(...);
 hyperbole.template(...);
+
 ...
+
 hyperbole.start({ ... });
 ```
