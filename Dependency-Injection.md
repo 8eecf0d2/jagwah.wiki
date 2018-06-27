@@ -8,13 +8,35 @@ Dependency injection allows Providers, Templates and Routes to access state info
 
 To use dependency injection, set a static `$inject` property on either a Provider, Template or Route with the names of the dependencies you wish to inject. By default all Providers are available for injection, to learn more checkout the [Providers naming documentation](https://github.com/8eecf0d2/hyperbole/wiki/Providers#naming).
 
+For convienience there is a built in Provider named `$hyperbole` which can be used as a reference to your `Hyperbole()` instance.
+
+`routes/main.ts`
+```ts
+import { Hyperbole } from 'hyperbole';
+import { AccountTemplate } from '../templates';
+
+const hyperbole = new Hyperbole(); // hyperbole instance
+
+@Route('/account')
+export class AccountRoute {
+  static $templates = [AccountTemplate];
+  constructor(
+    @Inject('$hyperbole') private $hyperbole: Hyperbole,
+  ) {}
+
+  public async before(ctx: any) {
+	this.$hyperbole... // hyperbole instance
+  }
+}
+```
+
 ## Dependency Order
 The order of dependencies between the static `$inject` property and the `constructor` arguments must match, otherwise dependencies will be injected in the wrong order.
 
 ```ts
 import { Hyperbole } from 'hyperbole';
 import { NotificationProvider, WebsocketProvider } from '../providers';
-​
+
 const hyperbole = new Hyperbole();
 
 export class AccountProvider {
@@ -84,7 +106,7 @@ Like Providers, only a single instance of each Route will be created and you **c
 
 ```ts
 import { NotificationProvider } from '../providers';
-​
+
 export class AccountProvider {
   static $provider = '$account';
   static $inject = ['$notif'];
