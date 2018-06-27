@@ -28,6 +28,8 @@ export class AccountRoute {
 	this.$hyperbole... // hyperbole instance
   }
 }
+
+hyperbole.route(AccountRoute)
 ```
 
 ## Dependency Order
