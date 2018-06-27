@@ -25,7 +25,7 @@ export class AccountRoute {
   ) {}
 
   public async before(ctx: any) {
-	this.$hyperbole... // hyperbole instance
+    this.$hyperbole... // hyperbole instance
   }
 }
 
