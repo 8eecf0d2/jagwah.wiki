@@ -21,5 +21,9 @@
   * [Templates](https://github.com/8eecf0d2/hyperbole/wiki/Dependency-Injection#templates)
   * [Routes](https://github.com/8eecf0d2/hyperbole/wiki/Dependency-Injection#routes)
 
+* [Helpers](https://github.com/8eecf0d2/hyperbole/wiki/Helpers)
+  * [Http](https://github.com/8eecf0d2/hyperbole/wiki/Helpers#http)
+  * [Sync](https://github.com/8eecf0d2/hyperbole/wiki/Helpers#sync)
+
 * [TypeScript](https://github.com/8eecf0d2/hyperbole/wiki/TypeScript)
   * [Decorators](https://github.com/8eecf0d2/hyperbole/wiki/TypeScript#Decorators)
