@@ -16,6 +16,20 @@ export class NotificationProvider {
 }
 ```
 
+### @Template
+
+The `@Template` decorator can be used to set the static `$template` and optionally the `$selector` property used by Templates.
+
+```ts
+import { Template } from 'hyperbole';
+​
+@Template('notifications', '#notifications')
+export class NotificationsTemplate {
+  constructor() {}
+  ...
+}
+```
+
 ### @Inject
 
 The `@Inject` decorator can be used to set and append the static `$inject` property used by Providers, Templates and Routes.
