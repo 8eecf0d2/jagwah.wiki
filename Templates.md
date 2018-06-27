@@ -10,6 +10,7 @@ hyperNg.template(template);
 ## Binding
 Templates are bound to DOM elements using the `hyperHTML.bind(...)` method based on the `$selector` property of the Template class, it's recommended to bind on the `id` attribute.
 
+`main.ts`
 ```ts
 import { Hyperbole } from 'hyperbole';
 ​
@@ -31,3 +32,24 @@ export class NavigationTemplate {
 ​
 hyperbole.template(NavigationTemplate);
 ```
+
+`index.html`
+```html
+<body>
+  <div id="navigation"></div>
+</body>
+```
+
+## HyperHTML
+
+hyperbolé provides access to most of hyperHTML's methods.
+
+```ts
+import { Hyperbole } from 'hyperbole';
+
+Hyperbole.html`<el/>`;
+Hyperbole.bind(node);
+Hyperbole.wire(weakMap)`<el/>`;
+```
+
+For more information about how to use hyperHTML please [checkout the Documentation](https://viperhtml.js.org/hyperhtml/documentation).
