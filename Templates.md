@@ -4,7 +4,7 @@ Templates are an extension of hyperHTML.
 You can add Templates to Jagwah with the `template()` method.
 
 ```ts
-jagwah.template(template);
+jagwah.Template(template);
 ```
 
 ## Binding
@@ -30,7 +30,7 @@ export class NavigationTemplate {
   }
 }
 ​
-jagwah.template(NavigationTemplate);
+jagwah.Template(NavigationTemplate);
 ```
 
 `index.html`
