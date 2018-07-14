@@ -1,48 +1,48 @@
-The hyperbolé Router can be used to call functions when the URL changes. It exposes a few hyperbolé specific helper methods for the [hyperHtml-app](https://github.com/WebReflection/hyperHTML-app) package.
+The Jagwah Router can be used to perform tasks when the URL (history api) changes.
 
 ## Usage
 
-You can add Routes to hyperbolé with the `route()` method.
+You can add Routes to Jagwah with the `Route()` method.
 
 ```ts
-hyperbole.route(Route)
+jagwah.Route(Route)
 ```
 
 ## Path
 All Routes require a static `$route` property to be set which should be a relative URL.
 
 ```ts
-import { Hyperbole } from 'hyperbole';
+import { Jagwah } from 'jagwah';
 ​
-const hyperbole = new Hyperbole();
+const jagwah = new Jagwah();
 
 export class AccountRoute {
   static $route = '/account';
   constructor() {}
 }
 
-hyperbole.route(AccountRoute);
+jagwah.Route(AccountRoute);
 ```
 
 ## Before & After
 
-The `before` and `after` methods of a Route should be async methods and will be called _before_ and _after_ a route has been rendered. Once the `before` method has been called an internal `hyperbole.update()` will be called which makes it the perfect time to set a different template.
+The `before` and `after` methods of a Route should be async methods and will be called _before_ and _after_ a route has been rendered. Once the `before` method has been called an internal `jagwah.update()` will be called which makes it the perfect time to set a different template.
 
 ```ts
-import { Hyperbole } from 'hyperbole';
+import { Jagwah } from 'jagwah';
 import { AccountTemplate } from '../templates';
 ​
-const hyperbole = new Hyperbole();
+const jagwah = new Jagwah();
 
 export class AccountRoute {
   static $route = '/account';
   constructor() {}
   public async before() {
-    hyperbole.template(AccountTemplate);
+    jagwah.template(AccountTemplate);
   }
   public async after() {
     // ...
   }
 }
-hyperbole.route(AccountRoute);
+jagwah.Route(AccountRoute);
 ```
