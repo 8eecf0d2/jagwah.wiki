@@ -1,4 +1,4 @@
-Dependency Injection allows sharing of state throughout hyperbolé.
+Dependency Injection allows sharing of state throughout Jagwah.
 
 ## Overview
 
@@ -6,40 +6,40 @@ Dependency injection allows Providers, Templates and Routes to access state info
 
 ## Usage
 
-To use dependency injection, set a static `$inject` property on either a Provider, Template or Route with the names of the dependencies you wish to inject. By default all Providers are available for injection, to learn more checkout the [Providers naming documentation](https://github.com/8eecf0d2/hyperbole/wiki/Providers#naming).
+To use dependency injection, set a static `$inject` property on either a Provider, Template or Route with the names of the dependencies you wish to inject. By default all Providers are available for injection, to learn more checkout the [Providers naming documentation](https://github.com/8eecf0d2/jagwah/wiki/Providers#naming).
 
-For convienience there is a built in Provider named `$hyperbole` which can be used as a reference to your `Hyperbole()` instance.
+For convienience there is a built in Provider named `$jagwah` which can be used as a reference to your `Jagwah()` instance.
 
 `routes/main.ts`
 ```ts
-import { Hyperbole } from 'hyperbole';
+import { Jagwah } from 'jagwah';
 import { AccountTemplate } from '../templates';
 
-const hyperbole = new Hyperbole(); // hyperbole instance
+const jagwah = new Jagwah(); // jagwah instance
 
 @Route('/account')
 export class AccountRoute {
   static $templates = [AccountTemplate];
   constructor(
-    @Inject('$hyperbole') private $hyperbole: Hyperbole,
+    @Inject('$jagwah') private $jagwah: Jagwah,
   ) {}
 
   public async before(ctx: any) {
-    this.$hyperbole... // hyperbole instance
+    this.$jagwah... // jagwah instance
   }
 }
 
-hyperbole.route(AccountRoute)
+jagwah.route(AccountRoute)
 ```
 
 ## Dependency Order
 The order of dependencies between the static `$inject` property and the `constructor` arguments must match, otherwise dependencies will be injected in the wrong order.
 
 ```ts
-import { Hyperbole } from 'hyperbole';
+import { Jagwah } from 'jagwah';
 import { NotificationProvider, WebsocketProvider } from '../providers';
 
-const hyperbole = new Hyperbole();
+const jagwah = new Jagwah();
 
 export class AccountProvider {
   static $provider = '$account';
@@ -52,7 +52,7 @@ export class AccountProvider {
     private $websocket: WebsocketProvider, // dependency 1
   ) {}
 }
-hyperbole.provider(AccountProvider);
+jagwah.provider(AccountProvider);
 ```
 
 #### `@Inject` Decorator Note
@@ -89,14 +89,14 @@ export class NotificationProvider {
 
 `templates/notification.ts`
 ```ts
-import { Hyperbole } from 'hyperbole';
+import { Jagwah } from 'jagwah';
 import { NotificationProvider } from '../providers';
 ​
 export class NotificationTemplate {
   static $selector = '[notification]';
   static $inject = ['$notif'];
   constructor(
-    private renderer: Hyperbole.template.render,
+    private renderer: Jagwah.template.render,
     private $notif: NotificationProvider,
   ) {}
   ...
@@ -105,7 +105,7 @@ export class NotificationTemplate {
 
 ## Templates
 
-The first argument to the Template constructor is **always** the `Hyperbole.template.render` and any dependencies will be injected after that. Templates are constructed on each use and cannot be injected into other Templates, Providers or Routes.
+The first argument to the Template constructor is **always** the `Jagwah.template.render` and any dependencies will be injected after that. Templates are constructed on each use and cannot be injected into other Templates, Providers or Routes.
 
 ## Routes
 Like Providers, only a single instance of each Route will be created and you **cannot** use Routes as a dependency - to inject Providers into Routes use the static `$inject` property.
