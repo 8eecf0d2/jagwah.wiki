@@ -1,0 +1,71 @@
+The `Jagwah` class is used to create a new application instance, although you _can_ create multiple instances within a single Browser context it's not the intended usage and has not tested.
+
+## Usage
+
+You can create a new Jagwah instance using the `Jagwah()` class.
+
+```ts
+const jagwah = new Jagwah(...);
+```
+
+## Options
+
+When creating a new Jagwah instance you can pass in a `Jagwah.options` object.
+
+```ts
+const jagwah = new Jagwah({
+  constants: { ... },
+  providers: [ ... ],
+  routes: [ ... ],
+  templates: [ ... ],
+});
+```
+
+### Constants
+
+The `constants` property is good for "global" information that you might need throughout your application, such as environment variables, urls and more. If the `constants` property is used it should be an object with any shape.
+
+```ts
+const jagwah = new Jagwah({
+  constants: {
+    CDN_URL: 'https://cdn.jagwah.com/',
+    API_URL: 'https://api.jagwah.com/',
+  },
+});
+```
+
+### Providers, Templates, Routes
+
+The `providers`, `templates` and `routes` properties can be used to register arrays of Providers, Templates and Routes instead of using the individual methods (`jagwah.Provider()`, `jagwah.Template()`, `jagwah.Route()`).
+
+```ts
+const jagwah = new Jagwah({
+  providers: [MyProvider, ...],
+  templates: [MyTemplate, ...],
+  routes: [MyRoute, ...],
+});
+```
+
+## Start
+
+The `start()` method is used to initialize a Jagwah application, it takes one argument (`Jagwah.start.options`) which has optional `before` and `after` properties. Those properties accept an array of middleware-like classes, you can use dependency injection and run tasks before the first `update` occurs.
+
+The example below has a single `before` handler injects an `AccountProvider` to check the sign-in status before the first render. _Things that occur within the `before` handler should be fast because they'll prevent the initial render._
+
+```ts
+export class BeforeStartCheckAuth {
+  constructor(
+    @Inject('$account') private $account: providers.AccountProvider,
+  ) {}
+  async task() {
+    await this.$account.signCheck();
+  }
+}
+
+jagwah.start({
+  before: [BeforeStartCheckAuth],
+  after: []
+})
+```
+
+The classes should use dependency injection during construction and expose a `task()` method which will be called by Jagwah.
