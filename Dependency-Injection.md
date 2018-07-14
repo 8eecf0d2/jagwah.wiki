@@ -12,14 +12,14 @@ For convienience there is a built in Provider named `$jagwah` which can be used 
 
 `routes/main.ts`
 ```ts
-import { Jagwah } from 'jagwah';
+import { Jagwah, Route, Templates } from 'jagwah';
 import { AccountTemplate } from '../templates';
 
 const jagwah = new Jagwah(); // jagwah instance
 
 @Route('/account')
+@Templates([AccountTemplate])
 export class AccountRoute {
-  static $templates = [AccountTemplate];
   constructor(
     @Inject('$jagwah') private $jagwah: Jagwah,
   ) {}
@@ -41,8 +41,8 @@ import { NotificationProvider, WebsocketProvider } from '../providers';
 
 const jagwah = new Jagwah();
 
+@Provider('$account')
 export class AccountProvider {
-  static $provider = '$account';
   static $inject = [
     '$notif', // dependency 0
     '$websocket' // dependency 1
@@ -67,11 +67,10 @@ Only a single instance of each Provider will be created, this allows you to inje
 ```ts
 import { NotificationProvider } from '../providers';
 ​
+@Provider('$account')
 export class AccountProvider {
-  static $provider = '$account';
-  static $inject = ['$notif'];
   constructor(
-    private $notif: NotificationProvider,
+    @Inject('$notif') private $notif: NotificationProvider,
   ) {}
   ...
 }
@@ -79,8 +78,8 @@ export class AccountProvider {
 
 `providers/notification.ts`
 ```ts
+@Provider('$notif')
 export class NotificationProvider {
-  static $provider = '$notif';
   public notifications: INotification[] = [];
   constructor() {}
   ...
@@ -89,35 +88,35 @@ export class NotificationProvider {
 
 `templates/notification.ts`
 ```ts
-import { Jagwah } from 'jagwah';
 import { NotificationProvider } from '../providers';
 ​
+@Template('notification-template')
+@Selector('#notification')
 export class NotificationTemplate {
-  static $selector = '[notification]';
-  static $inject = ['$notif'];
   constructor(
-    private renderer: Jagwah.template.render,
-    private $notif: NotificationProvider,
+    @Inject('$notif') private $notif: NotificationProvider,
   ) {}
+  render(renderer: Jagwah.template.render) {
+    ...
+  }
   ...
 }
 ```
 
 ## Templates
 
-The first argument to the Template constructor is **always** the `Jagwah.template.render` and any dependencies will be injected after that. Templates are constructed on each use and cannot be injected into other Templates, Providers or Routes.
+Templates are constructed on each use and cannot be injected into other Templates, Providers or Routes.
 
 ## Routes
 Like Providers, only a single instance of each Route will be created and you **cannot** use Routes as a dependency - to inject Providers into Routes use the static `$inject` property.
 
 ```ts
-import { NotificationProvider } from '../providers';
+import { AccountProvider } from '../providers';
 
-export class AccountProvider {
-  static $provider = '$account';
-  static $inject = ['$notif'];
+@Route('/account')
+export class AccountRoute {
   constructor(
-    private $notif: NotificationProvider,
+    @Inject('$account') private $account: AccountProvider,
   ) {}
 }
 ```
