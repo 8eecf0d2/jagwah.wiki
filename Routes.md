@@ -54,3 +54,39 @@ export class AccountRoute {
   constructor() {}
 }
 ```
+
+## Middleware
+
+Middleware can be defined as a class and is used a little differently to Providers, Routes and Templates.
+
+Middleware is constructed by the caller (not Jagwah), this allows arbitrary values to be passed in during construction. _This may change in the future._ Each Middleware must have a `task()` method which will be called by Jagwah when the middleware is used.
+
+The example below shows a Middleware used to check if a user is signed in.
+
+`routes/middleware/signed-in.ts`
+```ts
+export class SignedInMiddleware {
+  constructor(
+    private redirect: string = '/account/sign/in',
+  ) {}
+  public async task(
+    @Inject('$jagwah') $jagwah: Jagwah,
+    @Inject('$account') $account: AccountProvider
+  ) {
+    if($account.authenticated !== true) {
+      $jagwah.router.navigate(this.redirect)
+    }
+  }
+}
+```
+`routes/account.ts`
+```ts
+@Route('/account')
+@Templates([AccountTemplate])
+@Middleware('before', [new SignedInMiddleware('/account/sign/in')])
+export class AccountRoute {
+  constructor() {}
+}
+```
+
+_Middleware does not currently stop Route execution, see [this issue](https://github.com/8eecf0d2/jagwah/issues/14) for more information._
