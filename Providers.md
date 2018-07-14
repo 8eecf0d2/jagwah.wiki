@@ -1,11 +1,11 @@
-Providers are used to manage state within your hyperbolé Application.
+Providers are used to manage state within your Jagwah Application.
 
 ## Usage
 
-You can add Providers to hyperbolé with the `provider()` method.
+You can add Providers to Jagwah with the `Provider()` method.
 
 ```ts
-hyperNg.provider(provider);
+jagwah.Provider(Provider);
 ```
 
 ## Naming
@@ -17,6 +17,6 @@ class AccountProvider {
   constructor() {}
 }
 ​
-hyperNg.provider(AccountProvider);
+jagwah.Provider(AccountProvider);
 // '$account';
 ```
