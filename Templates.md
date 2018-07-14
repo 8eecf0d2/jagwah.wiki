@@ -44,7 +44,7 @@ export class NavigationTemplate {
 
 ## HyperHTML
 
-Jagwah provides access to some of hyperHTML's methods, if you'd like access to more you can should add the `hyperHtml` package as a dependency.
+Jagwah provides access to some of hyperHTML's methods, if you'd like access to more you can should add the `hyperhtml` package as a dependency.
 
 ```ts
 import { Jagwah } from 'jagwah';
