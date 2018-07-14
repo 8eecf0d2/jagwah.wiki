@@ -12,7 +12,6 @@ import { Provider } from 'jagwah';
 @Provider('$notif')
 export class NotificationProvider {
   constructor() {}
-  ...
 }
 ```
 
@@ -26,13 +25,25 @@ import { Template } from 'jagwah';
 @Template('notifications', '#notifications')
 export class NotificationsTemplate {
   constructor() {}
-  ...
+}
+```
+
+### @Templates
+
+The `@Templates` decorator can be used to set the static `$templates` property used by Routes.
+
+```ts
+import { Templates } from 'jagwah';
+​
+@Templates([AccountTemplate])
+export class AccountRoute {
+  constructor() {}
 }
 ```
 
 ### @Inject
 
-The `@Inject` decorator can be used to set and append the static `$inject` property used by Providers, Templates and Routes.
+The `@Inject` decorator can be used to set and append the static `$inject` property used by Providers, Templates, Routes, Middleware and more.
 
 ```ts
 import { Provider } from 'jagwah';
@@ -41,7 +52,6 @@ export class AccountProvider {
   constructor(
     @Inject('$notif') private $notif: NotificationProvider
   ) {}
-  ...
 }
 ```
 
@@ -55,7 +65,6 @@ import { Selector } from 'jagwah';
 @Selector('#navigation')
 export class NavigationTemplate {
   constructor() {}
-  ...
 }
 ```
 
@@ -69,6 +78,5 @@ import { Route } from 'jagwah';
 @Route('/user/:id')
 export class UserProfileRoute {
   constructor() {}
-  ...
 }
 ```
