@@ -46,6 +46,19 @@ const jagwah = new Jagwah({
 });
 ```
 
+#### Tip
+
+An neat way to use the `providers`, `templates` and `routes` properties is to use [barrel files](https://basarat.gitbooks.io/typescript/docs/tips/barrel.html) and import your modules all at once and then use the [`Object.values()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_objects/Object/values) method.
+
+```ts
+import * as providers from './providers';
+
+const jagwah = new Jagwah({
+  providers: Object.values(providers),
+  ...
+});
+```
+
 ## Start
 
 The `start()` method is used to initialize a Jagwah application, it takes one argument (`Jagwah.start.options`) which has optional `before` and `after` properties. Those properties accept an array of middleware-like classes, you can use dependency injection and run tasks before the first `update` occurs.
