@@ -80,3 +80,17 @@ export class UserProfileRoute {
   constructor() {}
 }
 ```
+
+### @Middleware
+
+The `@Middleware` decorator can be used to set the static `$before` and `$after` properties used by Routes.
+
+```ts
+import { Route } from 'jagwah';
+​
+@Route('/account')
+@Middleware('before', [new SignedInMiddleware('/account/sign/in')])
+export class AccountRoute {
+  constructor() {}
+}
+```
