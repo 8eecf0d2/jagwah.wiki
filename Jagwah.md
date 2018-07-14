@@ -78,7 +78,7 @@ export class BeforeStartCheckAuth {
 jagwah.start({
   before: [BeforeStartCheckAuth],
   after: []
-})
+});
 ```
 
 The classes should use dependency injection during construction and expose a `task()` method which will be called by Jagwah.
