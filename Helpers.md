@@ -1,11 +1,11 @@
-hyperbolé Helpers are small utilities that a regular web application would use.
+Jagwah Helpers are small utilities that a regular web application would use.
 
 ## Overview
 
-Helpers provide an easy way to do common things and they _**will**_ work well with tree-shaking so if you don't use them they won't bloat your builds. You can access Helper's from the `Hyperbole.Helpers` property.
+Helpers provide an easy way to do common things and they _**will**_ work well with tree-shaking so if you don't use them they won't bloat your builds. You can access Helper's from the `Jagwah.Helpers` property.
 
 ```ts
-import { Helpers } from 'hyperbole';
+import { Helpers } from 'jagwah';
 ​
 Helpers[name](...);
 ```
@@ -53,13 +53,13 @@ The example below will set the `email` and `password` properties of the `$accoun
 
 `templates/signup.ts`
 ```ts
-import { Hyperbole, Helpers, Template } from 'hyperbole';
+import { Jagwah, Helpers, Template } from 'jagwah';
 import { AccountProvider } from '../providers';
 ​
 @Template('signup-form')
 export class SignUpForm {
   constructor(
-    private renderer: Hyperbole.template.render,
+    private renderer: Jagwah.template.render,
     @Inject('$account') private $account: AccountProvider,
   ) {
     return renderer`
@@ -75,7 +75,7 @@ export class SignUpForm {
 
 `providers/account.ts`
 ```ts
-import { Hyperbole, Provider } from 'hyperbole';
+import { Jagwah, Provider } from 'jagwah';
 ​
 @Provider('$account')
 export class AccountProvider {
