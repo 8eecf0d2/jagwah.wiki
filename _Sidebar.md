@@ -1,5 +1,9 @@
 # [Jagwah wiki](https://github.com/8eecf0d2/jagwah/wiki)
 
+* [Jagwah](https://github.com/8eecf0d2/jagwah/wiki/Jagwah)
+  * [Options](https://github.com/8eecf0d2/jagwah/wiki/Jagwah#options)
+  * [Start](https://github.com/8eecf0d2/jagwah/wiki/Jagwah#start)
+
 * [Providers](https://github.com/8eecf0d2/jagwah/wiki/Providers)
   * [Usage](https://github.com/8eecf0d2/jagwah/wiki/Providers#usage)
   * [Naming](https://github.com/8eecf0d2/jagwah/wiki/Providers#naming)
@@ -7,11 +11,14 @@
 * [Templates](https://github.com/8eecf0d2/jagwah/wiki/Templates)
   * [Usage](https://github.com/8eecf0d2/jagwah/wiki/Templates#usage)
   * [Binding](https://github.com/8eecf0d2/jagwah/wiki/Templates#binding)
+  * [HyperHtml](https://github.com/8eecf0d2/jagwah/wiki/Templates#hyperhtml)
 
 * [Routes](https://github.com/8eecf0d2/jagwah/wiki/Routes)
   * [Usage](https://github.com/8eecf0d2/jagwah/wiki/Routes#usage)
   * [Path](https://github.com/8eecf0d2/jagwah/wiki/Routes#path)
   * [Before & After](https://github.com/8eecf0d2/jagwah/wiki/Routes#before--after)
+  * [Templates](https://github.com/8eecf0d2/jagwah/wiki/Routes#templates)
+  * [Middleware](https://github.com/8eecf0d2/jagwah/wiki/Routes#middleware)
 
 * [Dependency Injection](https://github.com/8eecf0d2/jagwah/wiki/Dependency-Injection)
   * [Overview](https://github.com/8eecf0d2/jagwah/wiki/Dependency-Injection#overview)
