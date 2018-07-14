@@ -89,4 +89,4 @@ export class AccountRoute {
 }
 ```
 
-_Middleware does not currently stop Route execution, see [this issue](https://github.com/8eecf0d2/jagwah/issues/14) for more information._
+_Redirection does not currently stop Route execution, see [this issue](https://github.com/8eecf0d2/jagwah/issues/14) for more information._
