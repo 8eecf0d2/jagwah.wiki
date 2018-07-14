@@ -12,21 +12,15 @@ jagwah.Route(Route)
 All Routes require a static `$route` property to be set which should be a relative URL.
 
 ```ts
-import { Jagwah } from 'jagwah';
-​
-const jagwah = new Jagwah();
-
+@Route('/account')
 export class AccountRoute {
-  static $route = '/account';
   constructor() {}
 }
-
-jagwah.Route(AccountRoute);
 ```
 
 ## Before & After
 
-The `before` and `after` methods of a Route should be async methods and will be called _before_ and _after_ a route has been rendered. Once the `before` method has been called an internal `jagwah.update()` will be called which makes it the perfect time to set a different template.
+The `before` and `after` methods of a Route can be async methods and will be called _before_ and _after_ a route has been rendered. Once the `before` method has been called an internal `jagwah.update()` which will update any Templates and then the `after` method will be called.
 
 ```ts
 import { Jagwah } from 'jagwah';
@@ -45,4 +39,18 @@ export class AccountRoute {
   }
 }
 jagwah.Route(AccountRoute);
+```
+
+## Templates
+
+It's pretty likely that you'll want to change templates based on the current Route, to do this, you can set a static `$templates` property on the Route class with an array of Templates.
+
+```ts
+import { AccountTemplate } from '../templates';
+​
+@Route('/account')
+@Templates([AccountTemplate])
+export class AccountRoute {
+  constructor() {}
+}
 ```
