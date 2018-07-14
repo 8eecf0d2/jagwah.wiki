@@ -1,27 +1,31 @@
 Templates are an extension of hyperHTML.
 
 ## Usage
-You can add Templates to Jagwah with the `template()` method.
+You can add Templates to Jagwah with the `Template()` method.
 
 ```ts
 jagwah.Template(template);
 ```
 
+## Naming
+
+You can choose to optionally name Templates, this name will be returned in the `jagwah:template:register` event, using a kebab-cased version of the Templates class name is a Jagwah convention but not required.
+
+```ts
+@Template('navigation-template')
+export class NavigationTemplate {}
+```
+
 ## Binding
-Templates  can be bound to DOM elements (internally using the `hyperHTML.bind(...)`) method based on the `$selector` property of the Template class, it's recommended to bind on the `id` attribute.
+Templates can be bound to DOM elements (internally using the `hyperHTML.bind(...)`) method by setting a static `$selector` property on the Template class, it's recommended to bind on the `id` attribute.
 
 `main.ts`
 ```ts
-import { Jagwah } from 'jagwah';
-​
-const jagwah = new Jagwah();
-
+@Selector('#navigation')
 export class NavigationTemplate {
-  static $selector = '#navigation';
-  constructor(
-    private renderer: IHyperNgRenderer,
-  ) {
-    return renderer`
+  constructor() {}
+  public render(render: Jagwah.Template.render) {
+    return render`
       <nav>
         <a href="/">Home</a>
         <a href="/about">About</a>
@@ -29,8 +33,6 @@ export class NavigationTemplate {
     `;
   }
 }
-​
-jagwah.Template(NavigationTemplate);
 ```
 
 `index.html`
@@ -42,7 +44,7 @@ jagwah.Template(NavigationTemplate);
 
 ## HyperHTML
 
-Jagwah provides access to most of hyperHTML's methods.
+Jagwah provides access to most of hyperHTML's methods, if you'd like access to more you can should add the `hyperHtml` package as a dependency.
 
 ```ts
 import { Jagwah } from 'jagwah';
