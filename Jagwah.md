@@ -16,8 +16,8 @@ When creating a new Jagwah instance you can pass in a `Jagwah.options` object.
 const jagwah = new Jagwah({
   constants: { ... },
   providers: [ ... ],
-  routes: [ ... ],
   templates: [ ... ],
+  routes: [ ... ],
 });
 ```
 
