@@ -1,20 +1,20 @@
-Templates are bound to DOM elements and use hyperHTML for rendering.
+Templates are an extension of hyperHTML.
 
 ## Usage
-You can add Templates to hyperbolé with the `template()` method.
+You can add Templates to Jagwah with the `template()` method.
 
 ```ts
-hyperNg.template(template);
+jagwah.template(template);
 ```
 
 ## Binding
-Templates are bound to DOM elements using the `hyperHTML.bind(...)` method based on the `$selector` property of the Template class, it's recommended to bind on the `id` attribute.
+Templates  can be bound to DOM elements (internally using the `hyperHTML.bind(...)`) method based on the `$selector` property of the Template class, it's recommended to bind on the `id` attribute.
 
 `main.ts`
 ```ts
-import { Hyperbole } from 'hyperbole';
+import { Jagwah } from 'jagwah';
 ​
-const hyperbole = new Hyperbole();
+const jagwah = new Jagwah();
 
 export class NavigationTemplate {
   static $selector = '#navigation';
@@ -26,11 +26,11 @@ export class NavigationTemplate {
         <a href="/">Home</a>
         <a href="/about">About</a>
       </nav>
-    `
+    `;
   }
 }
 ​
-hyperbole.template(NavigationTemplate);
+jagwah.template(NavigationTemplate);
 ```
 
 `index.html`
@@ -42,14 +42,14 @@ hyperbole.template(NavigationTemplate);
 
 ## HyperHTML
 
-hyperbolé provides access to most of hyperHTML's methods.
+Jagwah provides access to most of hyperHTML's methods.
 
 ```ts
-import { Hyperbole } from 'hyperbole';
+import { Jagwah } from 'jagwah';
 
-Hyperbole.html`<el/>`;
-Hyperbole.bind(node);
-Hyperbole.wire(weakMap)`<el/>`;
+Jagwah.bind(node);
+Jagwah.wire(weakMap)`<tag/>`;
+Jagwah.define('tag', ...)
 ```
 
 For more information about how to use hyperHTML please [checkout the Documentation](https://viperhtml.js.org/hyperhtml/documentation).
