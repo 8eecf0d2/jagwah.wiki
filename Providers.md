@@ -12,7 +12,7 @@ jagwah.Provider(Provider);
 
 ## Naming
 
-All Providers must be named for dependency injection and by default the constructor name will be used.
+All Providers must be named for dependency injection, appending a `$` before the name of the provider is a Jagwah convention but not required.
 ```ts
 @Provider('$account')
 class AccountProvider {
