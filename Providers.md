@@ -1,6 +1,4 @@
-Providers are used to manage state within your Jagwah Application.
-
-Providers are only constructed once and can be injected throughout Jagwah.
+Providers are used to manage state within your Jagwah Application, they are only constructed once.
 
 ## Usage
 
