@@ -86,7 +86,7 @@ The classes should use dependency injection during construction and expose a `ta
 
 ## Update
 
-The `update()` method will call the `render()` method on all active templates, it's used internally when a Route declares templates. You should typically use it within Providers when your state changes and Templates need to be updated.
+The `update()` method will call the `render()` method on all active templates, it's used internally when a Route is called with template delcarations. You should typically use it within Providers when your state changes and Templates need to be updated.
 
 ## Events
 During runtime Jagwah will emit events via the `radio` property which works as a simple event emitter.
