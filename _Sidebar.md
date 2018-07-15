@@ -3,6 +3,7 @@
 * [Jagwah](https://github.com/8eecf0d2/jagwah/wiki/Jagwah)
   * [Options](https://github.com/8eecf0d2/jagwah/wiki/Jagwah#options)
   * [Start](https://github.com/8eecf0d2/jagwah/wiki/Jagwah#start)
+  * [Events](https://github.com/8eecf0d2/jagwah/wiki/Jagwah#events)
 
 * [Providers](https://github.com/8eecf0d2/jagwah/wiki/Providers)
   * [Usage](https://github.com/8eecf0d2/jagwah/wiki/Providers#usage)
