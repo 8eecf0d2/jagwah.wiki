@@ -61,7 +61,7 @@ const jagwah = new Jagwah({
 
 ## Start
 
-The `start()` method is used to initialize a Jagwah application, it takes one argument (`Jagwah.start.options`) which has optional `before` and `after` properties. Those properties accept an array of middleware-like classes, you can use dependency injection and run tasks before the first `update` occurs.
+The `start()` method is used to initialize a Jagwah application, it takes one argument (`Jagwah.start.options`) which has optional `before` and `after` properties. Those properties accept an array of middleware-like classes, you can use dependency injection and run tasks before an internal `update` occurs between the `before` and `after` calls.
 
 The example below has a single `before` handler injects an `AccountProvider` to check the sign-in status before the first render. _Things that occur within the `before` handler should be fast because they'll prevent the initial render._
 
@@ -82,6 +82,11 @@ jagwah.start({
 ```
 
 The classes should use dependency injection during construction and expose a `task()` method which will be called by Jagwah.
+
+
+## Update
+
+The `update()` method will call the `render()` method on all active templates, it's used internally when a Route declares templates. You should typically use it within Providers when your state changes and Templates need to be updated.
 
 ## Events
 During runtime Jagwah will emit events via the `radio` property which works as a simple event emitter.
