@@ -1,4 +1,4 @@
-The `Jagwah` class is used to create a new application instance, although you _can_ create multiple instances within a single Browser context it's not the intended usage and has not tested.
+The `Jagwah` class is used to create a new application instance, although you _can_ create multiple instances within a single Browser context it's not the intended usage and has not been thoroughly tested.
 
 ## Usage
 
