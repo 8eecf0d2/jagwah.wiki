@@ -3,7 +3,7 @@ The Radio can be used as a simple Event Emitter, it's initialized when the Jagwa
 _If Ecmascript ever [implements an EventEmitter](https://esdiscuss.org/topic/proposal-to-add-eventemitter-to-core-es7), this will be replaced by the built-in alternative._
 
 ## Listen
-You can listen for events by using the `radio.listen()` method, the method will return a reference to itself which can be used for later cleanup / removal.
+You can listen for events by using the `radio.listen()` method, the method will return a reference to itself which can be used for later [cleanup / removal](https://github.com/8eecf0d2/jagwah/wiki/Radio#remove).
 
 signature: `listen(name: string, handler: () => Promise<void>|void): { name: string, id: string }`
 
