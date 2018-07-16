@@ -112,4 +112,4 @@ Called before a route change occurs.
 ### `jagwah:router:update:after`
 Called after a route change occurs.
 
-_If you don't use events you should let your bundler know by declaring anything under `Jagwah.radio` for removal which should reduce your bundle size (by a little bit)._
+_If you don't use events you should let your bundler know by declaring anything under `Jagwah.radio` for removal which should reduce your bundle size (only by a little)._
