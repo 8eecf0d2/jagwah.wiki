@@ -1,4 +1,6 @@
-# [Jagwah wiki](https://github.com/8eecf0d2/jagwah/wiki)
+# [Guides](https://github.com/8eecf0d2/jagwah/wiki)
+
+# [Documentaion](https://github.com/8eecf0d2/jagwah/wiki)
 
 * [Jagwah](https://github.com/8eecf0d2/jagwah/wiki/Jagwah)
   * [Options](https://github.com/8eecf0d2/jagwah/wiki/Jagwah#options)
