@@ -1,3 +1,7 @@
+# [DEPRECATED]
+
+### NOTICE: Helpers are now _built in_ Providers and _built in_ Providers will soon be separate packages
+
 Jagwah Helpers are small utilities that a regular web application would use.
 
 ## Overview
