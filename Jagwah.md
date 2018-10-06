@@ -59,6 +59,8 @@ const jagwah = new Jagwah({
 });
 ```
 
+However, this prevents code-splitting (since all the _things_ are required at startup), unfortunately there is no documented way to easily split code because code splitting is hard - submit a feature request if you come up with a way.
+
 ## Start
 
 The `start()` method is used to initialize a Jagwah application, it takes one argument (`Jagwah.start.options`) which has optional `before` and `after` properties. Those properties accept an array of middleware-like classes, you can use dependency injection and run tasks before an internal `update` occurs between the `before` and `after` calls.
