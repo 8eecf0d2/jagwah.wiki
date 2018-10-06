@@ -9,7 +9,7 @@ jagwah.Template(template);
 
 ## Naming
 
-You can choose to optionally name Templates, this name will be returned in the `jagwah:template:register` event, using a kebab-cased version of the Templates class name is a Jagwah convention but not required.
+You can choose to optionally name Templates, using a kebab-cased version of the Templates class name is a Jagwah convention but not required.
 
 ```ts
 @Template('navigation-template')
