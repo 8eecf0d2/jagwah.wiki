@@ -89,29 +89,3 @@ The classes should use dependency injection during construction and expose a `ta
 ## Update
 
 The `update()` method will call the `render()` method on all active templates, it's used internally when a Route is called with template delcarations. You should typically use it within Providers when your state changes and Templates need to be updated.
-
-## Events
-During runtime Jagwah will emit events via the `radio` property which works as a simple event emitter called Radio which you can find the docs for [here](https://github.com/8eecf0d2/jagwah/wiki/Radio).
-
-### `jagwah:start`
-Called after `jagwah.start()` methods completes.
-
-### `jagwah:template:register`
-Called after `jagwah.Template()` methods completes, if the Template was named it will return the name, otherwise it will return `"anonymous"`.
-
-### `jagwah:provider:register`
-Called after `jagwah.Provider()` methods completes, it will return the name of the Provider.
-
-### `jagwah:route:register`
-Called after `jagwah.Route()` methods completes, it will return the path of the Route.
-
-### `jagwah:update`
-Called after `jagwah.update()` methods completes.
-
-### `jagwah:router:update:before`
-Called before a route change occurs.
-
-### `jagwah:router:update:after`
-Called after a route change occurs.
-
-_If you don't use events you should let your bundler know by declaring anything under `Jagwah.radio` for removal which should reduce your bundle size (only by a little)._
