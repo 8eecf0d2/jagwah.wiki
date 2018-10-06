@@ -32,14 +32,14 @@
   * [Templates](https://github.com/8eecf0d2/jagwah/wiki/Dependency-Injection#templates)
   * [Routes](https://github.com/8eecf0d2/jagwah/wiki/Dependency-Injection#routes)
 
-* [Radio](https://github.com/8eecf0d2/jagwah/wiki/Radio)
-  * [Listen](https://github.com/8eecf0d2/jagwah/wiki/Radio#listen)
-  * [Emit](https://github.com/8eecf0d2/jagwah/wiki/Radio#emit)
-  * [Remove](https://github.com/8eecf0d2/jagwah/wiki/Radio#remove)
-
 * [Helpers](https://github.com/8eecf0d2/jagwah/wiki/Helpers)
   * [Http](https://github.com/8eecf0d2/jagwah/wiki/Helpers#http)
   * [Sync](https://github.com/8eecf0d2/jagwah/wiki/Helpers#sync)
 
 * [TypeScript](https://github.com/8eecf0d2/jagwah/wiki/TypeScript)
   * [Decorators](https://github.com/8eecf0d2/jagwah/wiki/TypeScript#Decorators)
+
+* [Radio (legacy)](https://github.com/8eecf0d2/jagwah/wiki/Radio)
+  * [Listen](https://github.com/8eecf0d2/jagwah/wiki/Radio#listen)
+  * [Emit](https://github.com/8eecf0d2/jagwah/wiki/Radio#emit)
+  * [Remove](https://github.com/8eecf0d2/jagwah/wiki/Radio#remove)
