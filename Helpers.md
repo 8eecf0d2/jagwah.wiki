@@ -1,6 +1,8 @@
-# [DEPRECATED]
+#### Deprecated
 
-### NOTICE: Helpers are now _built in_ Providers and _built in_ Providers will soon be separate packages
+**Helpers are now _built in_ Providers and _built in_ Providers will soon be separate packages**
+
+***
 
 Jagwah Helpers are small utilities that a regular web application would use.
 
@@ -12,36 +14,6 @@ Helpers provide an easy way to do common things and they _**will**_ work well wi
 import { Helpers } from 'jagwah';
 ​
 Helpers[name](...);
-```
-
-## http
-The `http` Helper wraps the [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/WindowOrWorkerGlobalScope/fetch) and returns a Promise with the original fetch `Response.json()` object, if the statusCode of the response is between `200` and `299` (inclusive) it will resolve, otherwise it will reject.
-
-### Usage
-
-Currently there are shortcut helpers for `GET` and `POST` Methods, it was [@8eecf0d2](https://github.com/8eecf0d2)'s decision to not include shortcuts for (`DELETE`, `PATCH`, etc..) because REST is stupid. However, you can perform a more vanilla fetch request using the `Helpers.http.fetch()` method and still get access to correctly thrown JSON'd responses.
-
-```ts
-Helpers.http.get(url [, queryParams, fetchOptions]);
-Helpers.http.post(url [, body, fetchOptions]);
-Helpers.http.fetch(url, [, fetchOptions]);
-```
-
-### Example
-
-The example below shows a `HTTP POST` request to the url `/api/endpoint` with a body of `{ foo: 'bar' }` and an expected response type of `{ baz: boolean }`.
-
-```ts
-import { Helpers } from 'hyperng';
-​
-interface myResponseType { baz: boolean }
-Helpers.http.post<myResponseType>('/api/endpoint', { foo: 'bar' })
-  .then(response => {
-    // response: myResponseType
-  })
-  .catch(response => {
-    // response: any
-  });
 ```
 
 ## sync
