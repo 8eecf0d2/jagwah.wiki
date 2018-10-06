@@ -1,3 +1,8 @@
+### Legacy!
+**The `radio` feature is no longer available within Jagwah.**
+
+***
+
 The Radio can be used as a simple Event Emitter, it's initialized when the Jagwah constructor is called and available at `jagwah.radio`.
 
 _If Ecmascript ever [implements an EventEmitter](https://esdiscuss.org/topic/proposal-to-add-eventemitter-to-core-es7), this will be replaced by the built-in alternative._
