@@ -6,7 +6,6 @@
   * [Options](https://github.com/8eecf0d2/jagwah/wiki/Jagwah#options)
   * [Start](https://github.com/8eecf0d2/jagwah/wiki/Jagwah#start)
   * [Update](https://github.com/8eecf0d2/jagwah/wiki/Jagwah#update)
-  * [Events](https://github.com/8eecf0d2/jagwah/wiki/Jagwah#events)
 
 * [Providers](https://github.com/8eecf0d2/jagwah/wiki/Providers)
   * [Usage](https://github.com/8eecf0d2/jagwah/wiki/Providers#usage)
@@ -33,7 +32,6 @@
   * [Routes](https://github.com/8eecf0d2/jagwah/wiki/Dependency-Injection#routes)
 
 * [Helpers](https://github.com/8eecf0d2/jagwah/wiki/Helpers)
-  * [Http](https://github.com/8eecf0d2/jagwah/wiki/Helpers#http)
   * [Sync](https://github.com/8eecf0d2/jagwah/wiki/Helpers#sync)
 
 * [TypeScript](https://github.com/8eecf0d2/jagwah/wiki/TypeScript)
